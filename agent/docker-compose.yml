@@ -20,7 +20,7 @@ services:
       # credential). 0 = commit locally only.
       AGENT_GIT_PUSH: ${AGENT_GIT_PUSH:-1}
     ports:
-      - '${AGENT_DASHBOARD_PORT:-9170}:9170'   # the agent's own dashboard
+      - '127.0.0.1:${AGENT_DASHBOARD_PORT:-9170}:9170'   # the agent's own dashboard
       - '${AGENT_PREVIEW_PORT:-5173}:5173'     # live previews of the app it builds
     volumes:
       - keikaku-models:/models
