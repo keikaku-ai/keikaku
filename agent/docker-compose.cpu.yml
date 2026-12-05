@@ -1,0 +1,24 @@
+# Keikaku agent without a GPU (CPU only) — slower, but works anywhere.
+#
+#   cp .env.example .env
+#   docker compose -f docker-compose.cpu.yml up -d
+#
+# AMD or Intel GPU on Linux: use image tag `amd` and add `devices: ["/dev/dri"]`.
+name: keikaku
+services:
+  agent:
+    image: ghcr.io/keikaku-ai/agent:cpu
+    environment:
+      API_BASE_URL: ${API_BASE_URL:-https://api.keikaku.ai}
+      AGENT_TOKEN: ${AGENT_TOKEN:-}
+      AGENT_INSECURE_TLS: ${AGENT_INSECURE_TLS:-false}
+      AGENT_GIT_PUSH: ${AGENT_GIT_PUSH:-1}
+    ports:
+      - '${AGENT_DASHBOARD_PORT:-9170}:9170'
+      - '${AGENT_PREVIEW_PORT:-5173}:5173'
+    volumes:
+      - keikaku-models:/models
+    restart: unless-stopped
+volumes:
+  keikaku-models:
+    name: keikaku-models

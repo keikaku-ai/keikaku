@@ -1,38 +1,37 @@
-# Keikaku agent appliance — connects to a Keikaku server and works tasks.
-# The same appliance connects to EITHER edition: Keikaku Cloud
-# (https://api.keikaku.ai) or any self-hosted Keikaku server — set
-# API_BASE_URL in .env. Set AGENT_TOKEN (create an agent in the dashboard),
-# or leave it blank and connect via the agent dashboard at :9170.
+# Keikaku agent (NVIDIA GPU) — connects to Keikaku and works tasks on a local model.
+# Works with Keikaku Cloud (https://api.keikaku.ai, the default) or any self-hosted
+# Keikaku server (set API_BASE_URL in .env). The engine (llama.cpp) is built in; models
+# download into the keikaku-models volume when you run Model setup in Keikaku.
 #
-#   cp .env.example .env
+#   cp .env.example .env      # paste AGENT_TOKEN (Agents → New agent)
 #   docker compose up -d
+#
+# No NVIDIA GPU? Use docker-compose.cpu.yml. Docs: https://keikaku.ai/docs/agent-linux
 name: keikaku
 services:
   agent:
-    image: ghcr.io/keikaku-ai/agent:latest
+    image: ghcr.io/keikaku-ai/agent:nvidia
     environment:
       API_BASE_URL: ${API_BASE_URL:-https://api.keikaku.ai}
       AGENT_TOKEN: ${AGENT_TOKEN:-}
-      # 'true' accepts a self-signed self-hosted cert; 'false' for Keikaku Cloud
-      # or a server with real certs.
+      # 'true' accepts a self-signed self-hosted certificate; 'false' for Keikaku Cloud.
       AGENT_INSECURE_TLS: ${AGENT_INSECURE_TLS:-false}
-      AGENT_CONFIG_DIR: /config
-      MODEL: ${AGENT_MODEL:-qwen2.5-coder:7b}
-      # The model server. Defaults to Ollama on the host (install it natively so
-      # it owns the GPU); all agents share this one Ollama (one model in VRAM).
-      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
-      POLL_INTERVAL_MS: '3000'
-      DASHBOARD_PORT: '9170'
+      # Let the agent push its work to your repos (each project still needs a push
+      # credential). 0 = commit locally only.
+      AGENT_GIT_PUSH: ${AGENT_GIT_PUSH:-1}
     ports:
-      - '${AGENT_DASHBOARD_PORT:-9170}:9170'
-    # Linux (Docker Engine) needs this to reach host Ollama; harmless on Docker
-    # Desktop (Win/Mac), where host.docker.internal already resolves.
-    extra_hosts:
-      - 'host.docker.internal:host-gateway'
+      - '${AGENT_DASHBOARD_PORT:-9170}:9170'   # the agent's own dashboard
+      - '${AGENT_PREVIEW_PORT:-5173}:5173'     # live previews of the app it builds
     volumes:
-      - keikaku_agent_config:/config
-      - keikaku_agent_workspaces:/app/apps/agent/workspaces
+      - keikaku-models:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     restart: unless-stopped
 volumes:
-  keikaku_agent_config:
-  keikaku_agent_workspaces:
+  keikaku-models:
+    name: keikaku-models

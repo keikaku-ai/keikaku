@@ -16,6 +16,14 @@ services:
       HTTP_PORT: '9180'
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@keikaku.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # The port people reach (used in email links).
+      PUBLIC_HTTPS_PORT: ${HTTPS_PORT:-9143}
+      # Email through your own SMTP server (invitations, password reset); off when empty.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
       # Real certs for a public domain (omit for self-signed LAN/localhost):
       # TLS_CERT_FILE: /certs/fullchain.pem
       # TLS_KEY_FILE: /certs/privkey.pem
