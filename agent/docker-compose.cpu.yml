@@ -14,7 +14,7 @@ services:
       AGENT_INSECURE_TLS: ${AGENT_INSECURE_TLS:-false}
       AGENT_GIT_PUSH: ${AGENT_GIT_PUSH:-1}
     ports:
-      - '${AGENT_DASHBOARD_PORT:-9170}:9170'
+      - '127.0.0.1:${AGENT_DASHBOARD_PORT:-9170}:9170'
       - '${AGENT_PREVIEW_PORT:-5173}:5173'
     volumes:
       - keikaku-models:/models
