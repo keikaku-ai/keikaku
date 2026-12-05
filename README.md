@@ -30,6 +30,9 @@ machine. Keikaku runs **fully air-gapped** if you need it to.
 
 - **From idea to tasks.** A chat assistant interviews you, writes the definition, and turns
   it into outcomes; a planner breaks each outcome into tasks with dependencies.
+- **A chat that runs your project.** Plan, design the architecture, manage tasks, and check
+  your infrastructure ("can this Cloudflare token deploy a Worker?") with only the secrets
+  you tick for that chat. Every change is a card you apply. → [Chat assistant](https://keikaku.ai/docs/assistant)
 - **Software lifecycle, built in.** Definition → Architecture → Implementation → DevOps →
   Automated testing — every phase optional. Export the architecture as a C4 model.
 - **Agents that check their own work.** Every task builds, runs the project's real tests,
@@ -40,9 +43,10 @@ machine. Keikaku runs **fully air-gapped** if you need it to.
   gives every task to the best-placed free machine. → [Allocation](https://keikaku.ai/docs/allocation)
 - **Schedules.** Keep the GPU free while you use your computer — let agents work at night.
 - **Images too.** Logos, app icons and site art from an open-weights image model, on the
-  same GPU.
+  same GPU. One click makes one the project logo, or commits it to your repo and wires it in.
+  → [Images](https://keikaku.ai/docs/images)
 - **Multi-repo projects, secrets, design imports, pull requests, previews** — and an MCP
-  server so your own AI tools can drive Keikaku.
+  server so your own AI tools can drive Keikaku: every chat action is an MCP tool too.
 
 ## Two ways to run it
 
