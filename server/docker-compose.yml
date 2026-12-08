@@ -24,6 +24,13 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
       EMAIL_FROM: ${EMAIL_FROM:-}
+      SMTP_SECURE: ${SMTP_SECURE:-}
+      SMTP_INSECURE_TLS: ${SMTP_INSECURE_TLS:-}
+      # Public address used in email links, if a reverse proxy fronts this server.
+      APP_BASE_URL: ${APP_BASE_URL:-}
+      # Your self-hosted license key (Keikaku Cloud → Self-hosted). Empty = the free
+      # limits. Verified offline on this server; it never contacts Keikaku Cloud.
+      LICENSE_KEY: ${LICENSE_KEY:-}
       # Real certs for a public domain (omit for self-signed LAN/localhost):
       # TLS_CERT_FILE: /certs/fullchain.pem
       # TLS_KEY_FILE: /certs/privkey.pem
